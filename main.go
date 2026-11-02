@@ -206,7 +206,9 @@ func FipFindMacCommand() error {
 					// Печать результата поиска
 					fmt.Printf("Current host: %s: Mac %s found, Port: %s Vlan: %s\n", hst, macstr.GetMac(), macstr.GetIface(), macstr.GetVlan())
 
-					bnxtfns, nexthost := nxthst.FindNextPortbyMac(cisout, hst, *nxthst.NewLocMacLineData(macstr.GetVlan(), cli.Mac.FindedMac, macstr.GetIface()))
+					//var
+
+					bnxtfns, nexthost := nxthst.FindNextPortbyMac(cisout, nxthst.NewLocMacLineData(macstr.GetVlan(), cli.Mac.FindedMac, macstr.GetIface()))
 					if bnxtfns { // Если что-то нашли
 						//var tstd *cisaccs.CisAccount
 						//fmt.Println("Next host:", nexthost)
@@ -243,7 +245,7 @@ func FipFindMacCommand() error {
 								}
 
 								fmt.Printf("Mac %s found, Next Host: %s Port: %s Vlan: %s\n", macstr.GetMac(), nexthost, macstr.GetIface(), macstr.GetVlan())
-								bnxtfns, nexthost = nxthst.FindNextPortbyMac(cisout, hst, *nxthst.NewLocMacLineData(macstr.GetVlan(), cli.Mac.FindedMac, macstr.GetIface()))
+								bnxtfns, nexthost = nxthst.FindNextPortbyMac(cisout, nxthst.NewLocMacLineData(macstr.GetVlan(), cli.Mac.FindedMac, macstr.GetIface()))
 								if !bnxtfns {
 									break
 								}
